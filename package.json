@@ -16,7 +16,8 @@
     "pdf:worker": "node scripts/copy-pdf-worker.mjs",
     "postinstall": "node scripts/copy-pdf-worker.mjs",
     "check:shape": "node scripts/check-resume-shape.mjs",
-    "check:jobs": "node scripts/check-jobs.mjs"
+    "check:jobs": "node scripts/check-jobs.mjs",
+    "check:redis": "node scripts/check-redis.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.120.0",

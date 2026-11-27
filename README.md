@@ -505,6 +505,23 @@ client, and run migrations from a laptop against the production database
 (`npm run db:migrate`) — build-only dependencies including drizzle-kit are pruned
 from the runtime image.
 
+### Redis activity check
+
+The `Redis health check` GitHub Actions workflow sends one Redis `PING` daily
+at approximately 09:17 UTC, keeping the rate-limit database active during quiet
+periods and reporting connection failures. It can also be run manually from the
+Actions tab. Add `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` as
+GitHub repository Actions secrets, then merge the workflow into the default
+branch to enable the schedule. The host's environment variables are separate
+from GitHub secrets.
+
+Run `npm run check:redis` locally to check the database immediately using
+`.env.local`. The check sends no resume data and changes no Redis keys.
+Upstash's [FAQ](https://upstash.com/docs/redis/help/faq) describes archival
+after a minimum of 30 days of inactivity. GitHub may delay scheduled jobs and
+[disables schedules in public repositories after 60 days without repository activity](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows);
+re-enable the workflow in Actions if that happens.
+
 ## Credits
 
 The resume template is [Jake's Resume](https://github.com/jakegut/resume) by
